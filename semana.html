@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GSI UPLA | Semana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="container" style="padding: 2rem 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+      <a href="index.html" style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--primary); text-decoration: none; font-weight: 600;">
+        <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+      </a>
+      <button id="downloadPdfBtn" class="btn-pdf" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">
+        <i class="fa-regular fa-file-pdf"></i> Descargar PDF
+      </button>
+    </div>
+
+    <div id="semanaContent" style="max-width: 900px; margin: 0 auto;">
+      <!-- El contenido se genera con JavaScript -->
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // ==================== DATOS DE LAS SEMANAS (COMPLETOS) ====================
+      const semanasData = [
+        // UNIDAD I - Semanas 1-4
+        {
+          week: 1,
+          unidad: "UNIDAD I",
+          titulo: "La Información en la Empresa",
+          objetivo: "Comprender el rol estratégico de la información y los sistemas de información en las organizaciones modernas.",
+          temas: [
+            "<strong>La información como recurso estratégico:</strong> Diferencia entre dato, información y conocimiento. El dato es un hecho bruto sin procesar (ejemplo: '25', 'Lima'). La información es el dato con contexto y significado (ejemplo: 'La temperatura en Lima es 25°C'). El conocimiento es la capacidad de actuar basada en la información (ejemplo: 'Si hace 25°C, usar ropa ligera'). Empresas como Netflix, Amazon y Spotify han logrado ventajas competitivas gracias a la gestión inteligente de la información de sus usuarios.",
+            "<strong>Componentes de los Sistemas de Información (SI):</strong> Hardware (servidores, computadoras, dispositivos móviles, equipos de red), software (sistemas operativos, aplicaciones empresariales, bases de datos), datos (maestros como clientes y productos, transaccionales como ventas y pagos), personas (usuarios finales, administradores, desarrolladores, analistas de datos) y procesos (reglas de negocio, procedimientos, flujos de trabajo). Estos cinco elementos trabajan en conjunto para gestionar la información empresarial de forma eficiente.",
+            "<strong>Tipos de Sistemas de Información:</strong> TPS (Sistemas de Procesamiento de Transacciones) para el nivel operativo que registra ventas y pagos. MIS (Sistemas de Información Gerencial) para el nivel táctico que genera reportes resumidos. DSS (Sistemas de Soporte a Decisiones) para apoyar decisiones no estructuradas con modelos analíticos. EIS (Sistemas de Información Ejecutiva) para la alta dirección con dashboards de KPIs. KMS (Sistemas de Gestión del Conocimiento) para almacenar y compartir mejores prácticas y conocimiento organizacional.",
+            "<strong>Arquitectura empresarial:</strong> Frameworks como TOGAF (The Open Group Architecture Framework) que permite diseñar, planificar e implementar la arquitectura empresarial incluyendo negocio, datos, aplicaciones y tecnología. Zachman Framework que clasifica los artefactos de arquitectura según perspectivas e interrogantes. Gobierno de TI con COBIT (Control Objectives for Information and Related Technologies) que alinea los objetivos de TI con los objetivos del negocio mediante dominios como alinear-planificar, construir-adquirir, entregar-servir y monitorear-evaluar."
+          ],
+          videoId: "NLvcamk5yiM",
+          lectura: "<strong>Capítulo 1 - 'Sistemas de Información Gerencial' (Laudon & Laudon)</strong><br><br>Introducción a los sistemas de información en la era digital. Casos de estudio: Walmart y Amazon.<br><br><strong>Preguntas de reflexión:</strong><br>1. ¿Cómo ha transformado la información nuestra forma de trabajar?<br>2. ¿Qué diferencias hay entre TPS y DSS?"
+        },
+        {
+          week: 2,
+          unidad: "UNIDAD I",
+          titulo: "Computación en la Nube",
+          objetivo: "Diferenciar los modelos de servicio y despliegue en cloud computing.",
+          temas: [
+            "<strong>Definición y características esenciales (NIST):</strong> Autoservicio bajo demanda que permite al usuario aprovisionar recursos sin intervención humana. Acceso amplio a la red disponible desde cualquier dispositivo con internet. Agrupación de recursos donde múltiples clientes comparten infraestructura de forma aislada. Elasticidad rápida que permite el escalado automático según la demanda. Servicio medido con modelo de pago por uso, pagando solo por lo que se consume.",
+            "<strong>Modelos de despliegue:</strong> Nube pública donde los recursos son gestionados por terceros como AWS, Azure o Google Cloud Platform. Nube privada con infraestructura dedicada a una organización, generalmente on-premise. Nube híbrida que combina la nube pública y privada para cargas críticas o datos sensibles. Nube comunitaria compartida entre varias organizaciones con intereses comunes, como entidades bancarias o gubernamentales.",
+            "<strong>Modelos de servicio (SPI):</strong> IaaS (Infraestructura como Servicio) que proporciona servidores, almacenamiento y redes, como AWS EC2. PaaS (Plataforma como Servicio) que ofrece un entorno para desarrollar y desplegar aplicaciones, como Google App Engine o Azure App Service. SaaS (Software como Servicio) que entrega aplicaciones listas para usar, como Office 365, Salesforce o Google Workspace.",
+            "<strong>Estrategias de adopción y TCO:</strong> Comparativa entre CapEx (inversión inicial en infraestructura propia) y OpEx (gasto operativo mensual en la nube). Análisis de costo total de propiedad (TCO) entre un data center tradicional y la nube. FinOps como disciplina para optimizar costos en la nube mediante etiquetado, presupuestos y reservas de capacidad."
+          ],
+          videoId: "h4Af5bbFAq0",
+          lectura: "<strong>Capítulo 6 - 'Cloud Computing' (Thomas Erl)</strong><br><br>Principios fundamentales de la computación en la nube. Proveedores líderes y estrategias de migración."
+        },
+        {
+          week: 3,
+          unidad: "UNIDAD I",
+          titulo: "Administración en la Nube",
+          objetivo: "Identificar las funciones clave de la administración cloud y herramientas DevOps.",
+          temas: [
+            "<strong>Ciclo de vida de la administración cloud:</strong> Aprovisionamiento para la creación y configuración de recursos en la nube. Monitoreo continuo de rendimiento y disponibilidad mediante herramientas especializadas. Escalado automático de recursos según la demanda para optimizar rendimiento y costos. Optimización continua para mejorar el rendimiento y reducir gastos. Desmantelamiento para la eliminación segura de recursos no utilizados.",
+            "<strong>Gestión de identidades y accesos (IAM):</strong> Principio de menor privilegio que asigna solo los permisos necesarios para cada usuario. Autenticación multifactor (MFA) para verificación en dos pasos que aumenta la seguridad. Roles y políticas que definen qué acciones puede realizar cada usuario o servicio. SSO (Single Sign-On) que permite un solo inicio de sesión para múltiples servicios en la nube.",
+            "<strong>Monitoreo, alertas y control de costos (FinOps):</strong> Herramientas como CloudWatch, Prometheus y Grafana para supervisar métricas. Etiquetado de recursos (tagging) para asignar costos por departamento, proyecto o ambiente. Presupuestos con alertas automáticas cuando se superan los umbrales definidos. Reserved Instances que ofrecen descuentos por compromiso de uso a largo plazo.",
+            "<strong>Contenedores y orquestación:</strong> Docker para empaquetar aplicaciones con todas sus dependencias en contenedores portátiles. Kubernetes (K8s) para orquestar contenedores gestionando pods, servicios y deployments. Ventajas de los contenedores como portabilidad entre entornos, eficiencia en el uso de recursos y escalado rápido. Casos de uso comunes como microservicios, pipelines CI/CD y despliegues continuos."
+          ],
+          videoId: "xT75e-G1eak",
+          lectura: "<strong>DevOps y Herramientas Cloud</strong><br><br>Prácticas de CI/CD, infraestructura como código, monitoreo."
+        },
+        {
+          week: 4,
+          unidad: "UNIDAD I",
+          titulo: "Infraestructura de TI",
+          objetivo: "Analizar los componentes de la infraestructura de TI y su evolución.",
+          temas: [
+            "<strong>Componentes de la infraestructura TI:</strong> Servidores en formatos rack, blade o torre con CPU, RAM y almacenamiento. Sistemas de almacenamiento como DAS (conexión directa), NAS (almacenamiento en red) y SAN (red de área de almacenamiento). Redes con switches, routers, firewalls y access points. Centros de datos clasificados en Tier I a IV según su redundancia y disponibilidad. Alta disponibilidad con SLAs que garantizan porcentajes como 99.9% de tiempo activo.",
+            "<strong>Evolución de la infraestructura TI:</strong> Era mainframe (1960-1980) con grandes computadoras centralizadas. Arquitectura cliente-servidor (1990) con PCs conectadas a servidores. Virtualización (2000) que permite múltiples máquinas virtuales en un solo servidor físico con VMware o Hyper-V. Contenedores (2010) con Docker y Kubernetes para mayor eficiencia. Cloud nativo (2020+) con serverless, edge computing y arquitectura zero trust.",
+            "<strong>Virtualización y contenedores:</strong> Hipervisores tipo 1 como VMware ESXi y Microsoft Hyper-V que ejecutan directamente sobre el hardware. Hipervisores tipo 2 como VirtualBox y VMware Workstation que se ejecutan sobre un sistema operativo anfitrión. Diferencias entre máquinas virtuales (incluyen SO completo) y contenedores (comparten el kernel del SO anfitrión). Orquestación con Kubernetes, OpenShift o Docker Swarm para gestionar contenedores a escala.",
+            "<strong>Gestión de la infraestructura:</strong> ITIL como marco de mejores prácticas para la gestión de servicios TI incluyendo Service Desk, gestión de incidentes, cambios y problemas. Monitoreo con herramientas como Nagios, Zabbix o PRTG. Automatización con Ansible, Puppet o Chef para configuraciones repetibles. BCP (Plan de Continuidad de Negocio) para mantener operaciones ante desastres. DRP (Plan de Recuperación ante Desastres) para restaurar sistemas después de una falla."
+          ],
+          videoId: "NNsUwZXzE-Q",
+          lectura: "<strong>Infraestructura de TI y Tecnologías Emergentes</strong><br><br>Virtualización, green computing, plataformas móviles."
+        },
+        // UNIDAD II - Semanas 5-8
+        {
+          week: 5,
+          unidad: "UNIDAD II",
+          titulo: "Sistemas de Información en los Negocios",
+          objetivo: "Evaluar el impacto de los SI en los procesos de negocio.",
+          temas: [
+            "<strong>Sistemas de Información en áreas funcionales:</strong> Ventas y marketing con automatización, CRM y análisis de clientes. Finanzas con gestión de tesorería, reporting financiero y presupuestos. Recursos humanos con nómina, reclutamiento y evaluación de desempeño. Producción con MRP (planificación de materiales), MES (ejecución de producción) y PLC (control de planta). Integración mediante sistemas ERP que unifican todas las áreas de la empresa.",
+            "<strong>Inteligencia de Negocios (BI) y Data Warehouse:</strong> Proceso ETL (Extract, Transform, Load) para integrar datos desde múltiples fuentes. Data Warehouse como almacén centralizado de datos históricos para análisis. Modelado dimensional con esquemas estrella y copo de nieve. Diferencias entre OLAP (procesamiento analítico) y OLTP (procesamiento transaccional). Herramientas de BI como Power BI, Tableau, Looker y QlikView para visualización de datos.",
+            "<strong>Aplicaciones empresariales integradas:</strong> CRM (Customer Relationship Management) como Salesforce, HubSpot o Zoho para gestionar la relación con clientes. SCM (Supply Chain Management) como Blue Yonder, SAP SCM u Oracle SCM para optimizar la cadena de suministro. ERP (Enterprise Resource Planning) como SAP, Oracle o Microsoft Dynamics para integrar todos los recursos de la empresa. Beneficios de la integración como eliminación de silos de información, visión 360° del cliente y mejora de la eficiencia operativa.",
+            "<strong>Minería de datos y cuadros de mando:</strong> Clasificación con algoritmos que predicen categorías como detección de spam o fraude. Clustering para agrupar datos similares como segmentación de clientes por comportamiento. Reglas de asociación como 'quien compró X también compró Y' aplicado a la canasta de mercado. Dashboards interactivos con visualizaciones para la alta dirección mostrando KPIs clave. Caso Netflix donde su sistema de recomendación genera aproximadamente el 80% del contenido visto por los usuarios."
+          ],
+          videoId: "3LusU5Y2Zg4",
+          lectura: "<strong>Sistemas de Información y Ventaja Competitiva</strong><br><br>Modelo de Porter, cadena de valor, casos Uber y Airbnb."
+        },
+        {
+          week: 6,
+          unidad: "UNIDAD II",
+          titulo: "Estructura Informática Integral (EPS)",
+          objetivo: "Diseñar la estructura informática integral de los sistemas de información gerencial.",
+          temas: [
+            "<strong>Estructura Informática Integral (EPS):</strong> Los tres planos de la arquitectura empresarial que permiten una visión holística de la organización. Este modelo facilita la alineación entre la estrategia de negocio y la tecnología, asegurando que los sistemas de información soporten eficazmente los objetivos organizacionales.",
+            "<strong>Plano estratégico:</strong> Define la misión, visión y objetivos de la organización. Establece la estrategia de TI alineada con el negocio, definiendo portafolios de proyectos, inversiones tecnológicas y gobierno de TI. Incluye indicadores estratégicos como ROI de TI, madurez digital y satisfacción de stakeholders.",
+            "<strong>Plano táctico:</strong> Gestiona los procesos de negocio y los recursos necesarios para ejecutar la estrategia. Incluye la gestión de proyectos, presupuestos, talento humano y proveedores de TI. Define políticas, estándares y procedimientos que guían la operación diaria de los sistemas de información.",
+            "<strong>Plano operativo:</strong> Comprende la infraestructura tecnológica y las aplicaciones que soportan las operaciones diarias. Incluye hardware, redes, bases de datos, sistemas operativos y aplicaciones de negocio. Asegura la disponibilidad, rendimiento y seguridad de los sistemas mediante monitoreo continuo, mantenimiento y soporte técnico."
+          ],
+          videoId: "dQw4w9WgXcQ",
+          lectura: "<strong>Arquitectura Empresarial y EPS</strong><br><br>Frameworks de arquitectura empresarial. Casos prácticos."
+        },
+        {
+          week: 7,
+          unidad: "UNIDAD II",
+          titulo: "Aplicaciones Empresariales y EAS",
+          objetivo: "Conocer los tipos de sistemas de información empresarial y su aplicación.",
+          temas: [
+            "<strong>Aplicaciones empresariales y EAS (Enterprise Application Software):</strong> Software diseñado para satisfacer las necesidades de toda la organización, no solo de usuarios individuales. Características como integración, escalabilidad, seguridad y personalización. Ejemplos incluyen SAP, Oracle, Microsoft Dynamics y Salesforce.",
+            "<strong>CRM (Customer Relationship Management):</strong> Gestión de relaciones con clientes. Funcionalidades como gestión de contactos, automatización de ventas, servicio al cliente, marketing automation y análisis de clientes. Beneficios como mejora de la satisfacción del cliente, incremento de ventas y fidelización. Ejemplos: Salesforce, HubSpot, Zoho CRM.",
+            "<strong>SCM (Supply Chain Management):</strong> Gestión de la cadena de suministro. Cubre desde la adquisición de materias primas hasta la entrega del producto final. Funciones como planificación de demanda, gestión de inventarios, logística y distribución. Beneficios como reducción de costos, mejora de eficiencia y optimización de inventarios.",
+            "<strong>ERP (Enterprise Resource Planning):</strong> Planificación de recursos empresariales. Integra todos los departamentos y funciones de una empresa en un solo sistema. Módulos comunes: finanzas, RRHH, producción, ventas, compras, inventario. Beneficios como eliminación de silos de información, estandarización de procesos y visión 360° de la empresa."
+          ],
+          videoId: "dQw4w9WgXcQ",
+          lectura: "<strong>ERP, CRM y SCM en la Empresa</strong><br><br>Casos de implementación y mejores prácticas."
+        },
+        {
+          week: 8,
+          unidad: "UNIDAD II",
+          titulo: "Gestión de Aplicaciones y Nube Híbrida",
+          objetivo: "Gestionar aplicaciones en entornos de nube híbrida.",
+          temas: [
+            "<strong>Gestión de aplicaciones para la nube híbrida:</strong> Estrategias para gestionar aplicaciones que se ejecutan tanto en entornos on-premise como en la nube pública. Herramientas de gestión unificada como Azure Arc, AWS Outposts y Google Anthos. Consideraciones de latencia, cumplimiento normativo y seguridad en entornos híbridos.",
+            "<strong>Software de nube híbrida:</strong> Negocio más inteligente mediante la combinación de lo mejor de ambos mundos. Ventajas como flexibilidad para mover cargas de trabajo según necesidades, resiliencia ante fallos, optimización de costos al usar recursos de nube pública para picos de demanda y cumplimiento de requisitos regulatorios al mantener datos sensibles en infraestructura propia.",
+            "<strong>Integración de sistemas:</strong> APIs y microservicios como habilitadores de la integración entre sistemas on-premise y cloud. Estrategias de integración como ETL, ESB (Enterprise Service Bus) y arquitectura de eventos. Herramientas de integración como MuleSoft, Dell Boomi y Apache Camel.",
+            "<strong>Consolidado de evaluación formativa y sumativa:</strong> Unidades I y II. Repaso de conceptos clave: administración en la nube, infraestructura TI, aplicaciones empresariales y sistemas de información en los negocios. Preparación para el Examen Parcial con ejercicios prácticos y casos de estudio."
+          ],
+          videoId: "dQw4w9WgXcQ",
+          lectura: "<strong>Examen Parcial - Unidades I y II</strong><br><br>Consolidado de evaluación formativa y sumativa."
+        },
+        // UNIDAD III - Semanas 9-12
+        {
+          week: 9,
+          unidad: "UNIDAD III",
+          titulo: "Gobierno de TI y Alineamiento Estratégico",
+          objetivo: "Comprender el gobierno de TI y su alineamiento estratégico con la empresa.",
+          temas: [
+            "<strong>Gobierno de TI:</strong> Definición según ISO 38500: 'El sistema mediante el cual se dirigen y controlan las actividades de TI en una organización'. Diferencias entre gobierno (qué decisiones tomar) y gestión (cómo ejecutarlas). Marcos de referencia: COBIT, ITIL, ISO 38500, CMMI. Beneficios del gobierno de TI como mejora de la toma de decisiones, reducción de riesgos y optimización de inversiones tecnológicas.",
+            "<strong>Alineamiento estratégico:</strong> TI con los objetivos de la empresa. Modelos de alineamiento como el de Henderson y Venkatraman que establece cuatro perspectivas: ejecución estratégica, transformación tecnológica, competencia potencial y nivel de servicio. Creación de valor a través de TI mediante la mejora de procesos, innovación de productos y servicios, y ventaja competitiva sostenible.",
+            "<strong>Gestión de procesos:</strong> Mapeo y optimización de procesos de negocio. BPM (Business Process Management) como disciplina para modelar, automatizar, ejecutar y mejorar procesos. Herramientas de modelado como BPMN (Business Process Model and Notation). Indicadores de desempeño de procesos (KPIs) y su relación con objetivos estratégicos.",
+            "<strong>Gobernanza corporativa:</strong> ITIL (Information Technology Infrastructure Library) como marco de mejores prácticas para la gestión de servicios TI. COBIT (Control Objectives for Information and Related Technologies) para el gobierno y control de TI. ISO 38500 como estándar internacional para el gobierno corporativo de TI. Integración de estos marcos para una gobernanza efectiva."
+          ],
+          videoId: "dQw4w9WgXcQ",
+          lectura: "<strong>Gobierno de TI y COBIT</strong><br><br>Marcos de gobierno y gestión de TI."
+        },
+        {
+          week: 10,
+          unidad: "UNIDAD III",
+          titulo: "Gestión de Servicios TI",
+          objetivo: "Aplicar los principios de gestión de servicios TI.",
+          temas: [
+            "<strong>Gestión de servicios:</strong> Estrategia del servicio según ITIL. Definición de servicios TI como 'un medio para entregar valor a los clientes facilitando resultados que estos desean alcanzar'. Estrategia incluye análisis de mercado, desarrollo de portafolio de servicios, gestión financiera y gestión de la demanda. Creación de valor mediante servicios que equilibran utilidad (lo que el servicio hace) y garantía (cómo se entrega).",
+            "<strong>Diseño del servicio:</strong> Catálogo de servicios como listado de todos los servicios TI disponibles con sus características y condiciones. Acuerdos de nivel de servicio (SLA) que definen métricas de disponibilidad, rendimiento y soporte. Diseño incluye también la gestión de capacidad, disponibilidad, continuidad y seguridad. Consideraciones de escalabilidad, mantenibilidad y usabilidad.",
+            "<strong>Transición del servicio:</strong> Cambios, liberaciones y despliegues. Gestión de cambios como proceso para controlar el ciclo de vida de todos los cambios. Gestión de liberaciones para planificar, programar y controlar el movimiento de versiones a diferentes entornos. Gestión de activos y configuración para mantener un inventario de todos los componentes de TI.",
+            "<strong>Operación del servicio:</strong> Eventos, incidencias y problemas como componentes clave de la operación diaria. Gestión de eventos para monitorear y controlar todos los eventos que ocurren en la infraestructura. Gestión de incidencias para restaurar el servicio normal lo más rápido posible. Gestión de problemas para encontrar la causa raíz de las incidencias y prevenir su recurrencia."
+          ],
+          videoId: "dQw4w9WgXcQ",
+          lectura: "<strong>ITIL y Gestión de Servicios</strong><br><br>Mejores prácticas en la gestión de servicios TI."
+        },
+        {
+          week: 11,
+          unidad: "UNIDAD III",
+          titulo: "Diseño y Transición del Servicio",
+          objetivo: "Diseñar y gestionar la transición de servicios TI.",
+          temas: [
+            "<strong>Diseño del servicio:</strong> Catálogo de servicios, acuerdos de nivel de servicio (SLA). Métricas clave como disponibilidad (uptime), tiempo de respuesta, capacidad de respuesta del soporte. Diseño de procesos de servicio que sean eficientes y efectivos. Consideraciones de costo-beneficio en el diseño de servicios. Herramientas de diseño como modelado de procesos y prototipado de interfaces.",
+            "<strong>Transición del servicio:</strong> Gestión de cambios con evaluación de impacto, riesgos y recursos necesarios. Tipos de cambios: estándar (bajo riesgo, preaprobados), normales (requieren aprobación) y de emergencia (requieren aprobación rápida). Gestión de liberaciones que incluye empaquetado, pruebas y despliegue de nuevas versiones. Estrategias de despliegue como big bang, piloto o phased.",
+            "<strong>Gestión del cambio:</strong> Procesos y evaluación de riesgos. Análisis de impacto que evalúa qué servicios, usuarios y sistemas se verán afectados. Plan de reversión en caso de fallo. Comunicación a los stakeholders sobre los cambios programados. Revisión post-implementación para evaluar la efectividad del cambio y documentar lecciones aprendidas.",
+            "<strong>Gestión del conocimiento:</strong> Base de datos de conocimientos (KEDB - Known Error Database) que almacena problemas conocidos y sus soluciones. Creación, captura, almacenamiento, acceso y uso del conocimiento organizacional. Beneficios como reducción del tiempo de resolución de incidencias, mejora de la calidad del soporte y retención del conocimiento clave."
+          ],
+          videoId: "dQw4w9WgXcQ",
+          lectura: "<strong>Gestión del Cambio y Conocimiento</strong><br><br>Procesos y herramientas para la transición."
+        },
+        {
+          week: 12,
+          unidad: "UNIDAD III",
+          titulo: "Gestión de Eventos, Incidencias y Centro de Servicio",
+          objetivo: "Gestionar eventos, incidencias y problemas en un centro de servicio.",
+          temas: [
+            "<strong>Gestión de Eventos:</strong> Monitoreo y detección de eventos que ocurren en la infraestructura TI. Clasificación de eventos como informativos (no requieren acción), de advertencia (requieren monitoreo) y excepcionales (requieren intervención inmediata). Herramientas de monitoreo como Zabbix, Nagios, PRTG, SolarWinds. Establecimiento de umbrales y alertas automáticas.",
+            "<strong>Gestión de Incidencias:</strong> Registro de incidencias con priorización según impacto y urgencia. Clasificación por categoría y subcategoría. Asignación a grupos de soporte adecuados. Resolución de incidencias con diagnóstico y aplicación de soluciones. Cierre de incidencias con verificación de resolución y encuesta de satisfacción. Métricas como MTTR (Mean Time To Resolve) y MTBF (Mean Time Between Failures).",
+            "<strong>Gestión de Problemas:</strong> Análisis de causa raíz (Root Cause Analysis) para identificar el origen de las incidencias recurrentes. Técnicas de análisis como los 5 Porqués, Diagrama de Ishikawa, Análisis de Árbol de Fallas. Documentación de errores conocidos (Known Errors) y sus soluciones temporales o permanentes. Proactividad para prevenir problemas antes de que causen incidencias.",
+            "<strong>Centro de Servicio:</strong> Mesa de ayuda y atención al usuario como punto único de contacto para todos los servicios TI. Niveles de soporte (Nivel 1: atención inicial, Nivel 2: soporte especializado, Nivel 3: soporte experto). Gestión de solicitudes de servicio (Service Requests) que no son incidencias sino peticiones de información, acceso o recursos. Indicadores de desempeño del centro de servicio como tiempo de respuesta, satisfacción del usuario y tasa de resolución en primer contacto."
+          ],
+          videoId: "dQw4w9WgXcQ",
+          lectura: "<strong>Gestión de Incidencias y Problemas</strong><br><br>Casos prácticos y herramientas."
+        },
+        // UNIDAD IV - Semanas 13-16
+        {
+          week: 13,
+          unidad: "UNIDAD IV",
+          titulo: "Ciclo de Vida y Metodologías de Desarrollo",
+          objetivo: "Conocer el ciclo de vida y las metodologías para el desarrollo de sistemas de información.",
+          temas: [
+            "<strong>Ciclo de vida del desarrollo de sistemas:</strong> Fases y etapas del SDLC (Systems Development Life Cycle): Planificación (identificación de oportunidades y problemas), Análisis (requisitos y estudio de viabilidad), Diseño (arquitectura y especificaciones técnicas), Desarrollo (codificación y pruebas unitarias), Pruebas (integración y aceptación), Implementación (despliegue y migración de datos), Mantenimiento (soporte y evolución). Importancia de cada fase para el éxito del proyecto.",
+            "<strong>Metodología Cascada:</strong> Enfoque tradicional secuencial donde cada fase debe completarse antes de pasar a la siguiente. Ventajas: estructura clara, documentación exhaustiva, fácil gestión de proyectos. Desventajas: inflexibilidad ante cambios, largo tiempo de entrega, riesgo de no cumplir con expectativas del usuario. Ideal para proyectos con requisitos estables y bien definidos.",
+            "<strong>Metodologías Ágiles:</strong> Scrum, Kanban, XP (Extreme Programming). Scrum: roles (Product Owner, Scrum Master, Team), eventos (Sprint Planning, Daily Standup, Sprint Review, Sprint Retrospective), artefactos (Product Backlog, Sprint Backlog, Incremento). Kanban: visualización del flujo de trabajo, límites de WIP (Work In Progress), mejora continua. XP: prácticas como programación en pares, desarrollo guiado por pruebas (TDD), integración continua, refactorización.",
+            "<strong>Modelado y prototipado:</strong> UML (Unified Modeling Language) como lenguaje estándar para visualizar, especificar y documentar sistemas. Diagramas principales: de casos de uso, de clases, de secuencia, de actividades, de estados. Herramientas de modelado como Lucidchart, Draw.io, Enterprise Architect. Prototipado como técnica para obtener retroalimentación temprana de los usuarios mediante prototipos de baja fidelidad (wireframes) o alta fidelidad (mockups interactivos)."
+          ],
+          videoId: "dQw4w9WgXcQ",
+          lectura: "<strong>Metodologías de Desarrollo</strong><br><br>Cascada, Ágil, Scrum, Kanban."
+        },
+        {
+          week: 14,
+          unidad: "UNIDAD IV",
+          titulo: "Implementación de Sistemas de Información",
+          objetivo: "Implementar sistemas de información en la empresa.",
+          temas: [
+            "<strong>Implementación de sistemas:</strong> Estrategias de despliegue como implementación directa (big bang), implementación paralela (ambos sistemas operan simultáneamente), implementación piloto (en un área específica) e implementación por fases (por módulos o ubicaciones). Consideraciones para elegir la estrategia adecuada según el tamaño, complejidad y criticidad del sistema. Plan de implementación detallado con cronograma, recursos y responsables.",
+            "<strong>Gestión del cambio:</strong> Capacitación y adopción de los usuarios finales. Modelo ADKAR (Awareness, Desire, Knowledge, Ability, Reinforcement) para gestionar el cambio organizacional. Plan de comunicación para informar a los stakeholders sobre los beneficios y el impacto del nuevo sistema. Programa de formación que incluye manuales de usuario, sesiones de entrenamiento y material de apoyo. Gestión de la resistencia al cambio mediante participación, escucha activa y demostración de beneficios.",
+            "<strong>Pruebas y calidad:</strong> Tipos de pruebas: unitarias (componentes individuales), integración (interacción entre módulos), sistema (todo el sistema), aceptación (usuario final), regresión (verificar que cambios no afecten funcionalidades existentes), rendimiento (carga y estrés), seguridad (vulnerabilidades). Aseguramiento de la calidad (QA) como proceso continuo durante todo el desarrollo. Métricas de calidad como densidad de defectos, cobertura de pruebas y tiempo de resolución.",
+            "<strong>Monitoreo y mejora continua:</strong> Indicadores de desempeño del sistema (disponibilidad, tiempo de respuesta, utilización de recursos). Herramientas de monitoreo como New Relic, Datadog, Splunk. Retroalimentación de usuarios para identificar áreas de mejora. Ciclo PDCA (Plan-Do-Check-Act) para mejora continua. Gestión de incidentes post-implementación y soporte en niveles de producción."
+          ],
+          videoId: "dQw4w9WgXcQ",
+          lectura: "<strong>Implementación y Gestión del Cambio</strong><br><br>Estrategias de adopción y capacitación."
+        },
+        {
+          week: 15,
+          unidad: "UNIDAD IV",
+          titulo: "Proyecto Práctico: SI en la Empresa",
+          objetivo: "Exponer un proyecto práctico de sistemas de información en una empresa.",
+          temas: [
+            "<strong>Exposición de proyecto práctico:</strong> Presentación de casos de estudio de implementación de sistemas de información en empresas reales. Estructura de la presentación: introducción al problema, objetivos del proyecto, análisis de requisitos, diseño de la solución, implementación, resultados obtenidos y lecciones aprendidas. Evaluación de la efectividad del sistema mediante métricas cuantitativas y cualitativas.",
+            "<strong>Trabajo en equipo:</strong> Colaboración y roles en proyectos de sistemas de información. Roles típicos: Project Manager, Business Analyst, System Architect, Developer, QA Engineer, DevOps. Dinámicas de equipo como daily standups, retrospectivas y planificación de sprints. Herramientas de colaboración como Jira, Trello, Slack, Microsoft Teams. Resolución de conflictos y toma de decisiones en equipo.",
+            "<strong>Documentación:</strong> Informe técnico que incluye: resumen ejecutivo, introducción, metodología utilizada, análisis de requisitos, diseño del sistema, implementación, pruebas realizadas, resultados y conclusiones. Documentación técnica como diagramas de arquitectura, manuales de usuario, manuales de administración y guías de despliegue. Documentación de proyecto como actas de reuniones, registro de cambios y lecciones aprendidas.",
+            "<strong>Defensa del proyecto:</strong> Sustentación oral con presentación en PowerPoint u otra herramienta. Preparación de una demo funcional del sistema desarrollado. Preguntas del jurado sobre aspectos técnicos, metodológicos y de gestión del proyecto. Evaluación de la capacidad de comunicación, argumentación y respuesta a preguntas. Feedback constructivo para mejorar el proyecto."
+          ],
+          videoId: "dQw4w9WgXcQ",
+          lectura: "<strong>Guía para el Proyecto Final</strong><br><br>Estructura, rúbrica y ejemplos."
+        },
+        {
+          week: 16,
+          unidad: "UNIDAD IV",
+          titulo: "Evaluación Final",
+          objetivo: "Consolidar la evaluación formativa de las unidades III y IV.",
+          temas: [
+            "<strong>Consolidado de evaluación formativa:</strong> Unidades III y IV. Repaso de conceptos clave: gobierno de TI, gestión de servicios TI, ciclo de vida del desarrollo de sistemas, metodologías de desarrollo, implementación de sistemas de información. Evaluación continua a través de participación en clase, foros de discusión y actividades prácticas.",
+            "<strong>Evaluación sumativa:</strong> Examen final que cubre todos los temas de las unidades III y IV. Tipos de preguntas: teóricas (conceptos y marcos de referencia), prácticas (aplicación de metodologías y herramientas) y de caso (análisis de situaciones reales). Preparación mediante repaso de material de clase, lecturas complementarias y ejercicios de práctica.",
+            "<strong>Presentación del trabajo final en grupo:</strong> Cada grupo presenta su proyecto de sistemas de información desarrollado durante el curso. Evaluación de la calidad del trabajo, la innovación, la aplicabilidad en el mundo real y la exposición oral. Feedback del docente y de los compañeros para enriquecer el aprendizaje.",
+            "<strong>Exposición del trabajo final:</strong> Los grupos exponen sus proyectos ante toda la clase, demostrando el funcionamiento del sistema y explicando el proceso de desarrollo. Preguntas de la audiencia para profundizar en aspectos técnicos y de gestión. Evaluación de la claridad de la exposición, la calidad de la demo y la capacidad de respuesta a preguntas."
+          ],
+          videoId: "dQw4w9WgXcQ",
+          lectura: "<strong>Guía para el Trabajo Final</strong><br><br>Rúbrica de evaluación y recomendaciones."
+        }
+      ];
+
+      // ==================== OBTENER SEMANA DE LA URL ====================
+      const urlParams = new URLSearchParams(window.location.search);
+      const weekParam = urlParams.get('week');
+      const semana = semanasData.find(s => s.week == weekParam);
+
+      const container = document.getElementById('semanaContent');
+
+      if (!semana) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 4rem 1rem;">
+            <i class="fa-solid fa-exclamation-circle" style="font-size: 3rem; color: #ef4444; margin-bottom: 1rem;"></i>
+            <h2 style="color: var(--primary);">Semana no encontrada</h2>
+            <p style="color: var(--gray-600);">La semana que buscas no existe o ha sido eliminada.</p>
+            <a href="index.html" style="display: inline-block; margin-top: 1rem; padding: 0.5rem 1.5rem; background: var(--accent-blue); color: white; border-radius: 40px; text-decoration: none;">Volver al inicio</a>
+          </div>
+        `;
+        return;
+      }
+
+      // ==================== MOSTRAR CONTENIDO COMPLETO ====================
+      container.innerHTML = `
+        <div style="background: white; border-radius: 1rem; overflow: hidden; box-shadow: var(--shadow-md);">
+          <div style="background: linear-gradient(135deg, var(--primary) 0%, #1e2a47 100%); color: white; padding: 2rem;">
+            <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+              <span style="font-size: 2.5rem; font-weight: 800; opacity: 0.8; font-family: 'Space Grotesk', monospace;">${String(semana.week).padStart(2, '0')}</span>
+              <div>
+                <span style="font-size: 0.7rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px;">${semana.unidad}</span>
+                <h1 style="font-size: 1.8rem; font-weight: 700;">${semana.titulo}</h1>
+              </div>
+            </div>
+          </div>
+          
+          <div style="padding: 2rem;">
+            <div style="background: linear-gradient(135deg, #f1f5f9, #e2e8f0); padding: 1rem 1.5rem; border-radius: 8px; border-left: 4px solid var(--accent-blue); margin-bottom: 1.5rem;">
+              <p style="font-weight: 500; color: #334155;"><i class="fa-regular fa-flag-checkered" style="margin-right: 0.5rem; color: var(--accent-blue);"></i> <strong>Objetivo:</strong> ${semana.objetivo}</p>
+            </div>
+
+            <h3 style="color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fa-solid fa-list-check"></i> Temas desarrollados
+            </h3>
+            <ul style="list-style: none; margin-bottom: 2rem;">
+              ${semana.temas.map(tema => `
+                <li style="display: flex; gap: 0.8rem; padding: 0.5rem 0; border-bottom: 1px solid var(--gray-200); line-height: 1.6;">
+                  <i class="fa-solid fa-circle" style="color: var(--accent-blue); font-size: 0.5rem; margin-top: 0.6rem; flex-shrink: 0;"></i>
+                  <span style="font-size: 0.9rem; color: var(--gray-700);">${tema}</span>
+                </li>
+              `).join('')}
+            </ul>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+              <div style="background: var(--gray-100); border-radius: 10px; padding: 1.2rem; text-align: center;">
+                <i class="fa-brands fa-youtube" style="font-size: 2rem; color: #ff0000; margin-bottom: 0.5rem;"></i>
+                <h4 style="font-size: 0.9rem; color: var(--primary); margin-bottom: 0.5rem;">Video de la semana</h4>
+                <a href="https://www.youtube.com/watch?v=${semana.videoId}" target="_blank" style="display: inline-block; padding: 0.5rem 1.2rem; background: #ff0000; color: white; border-radius: 40px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">
+                  <i class="fa-regular fa-circle-play"></i> Ver en YouTube
+                </a>
+              </div>
+              <div style="background: var(--gray-100); border-radius: 10px; padding: 1.2rem; text-align: center;">
+                <i class="fa-solid fa-book" style="font-size: 2rem; color: var(--accent-blue); margin-bottom: 0.5rem;"></i>
+                <h4 style="font-size: 0.9rem; color: var(--primary); margin-bottom: 0.5rem;">Lectura complementaria</h4>
+                <button onclick="abrirLectura()" style="display: inline-block; padding: 0.5rem 1.2rem; background: var(--accent-blue); color: white; border: none; border-radius: 40px; font-size: 0.85rem; font-weight: 500; cursor: pointer;">
+                  <i class="fa-regular fa-eye"></i> Ver lectura
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // ==================== FUNCIÓN PARA ABRIR LECTURA ====================
+      window.abrirLectura = function() {
+        const modal = document.createElement('div');
+        modal.style.cssText = `
+          position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+          background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+          display: flex; align-items: center; justify-content: center;
+          z-index: 1100; animation: fadeIn 0.3s ease;
+        `;
+        modal.innerHTML = `
+          <div style="background: white; width: 90%; max-width: 700px; border-radius: 1rem; padding: 2rem; position: relative; max-height: 80vh; overflow-y: auto;">
+            <span onclick="this.closest('div').parentElement.remove()" style="position: absolute; top: 12px; right: 20px; font-size: 2rem; cursor: pointer; color: var(--gray-600);">&times;</span>
+            <h3 style="margin-bottom: 1rem; color: var(--primary);">📖 Semana ${semana.week}: Lectura Complementaria</h3>
+            <div style="line-height: 1.8;">${semana.lectura}</div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.remove();
+        });
+        const style = document.createElement('style');
+        style.textContent = `
+          @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+          @keyframes slideInScale { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        `;
+        document.head.appendChild(style);
+        modal.querySelector('div').style.animation = 'slideInScale 0.3s ease';
+      };
+
+      // ==================== FUNCIÓN PARA DESCARGAR PDF ====================
+      document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
+        try {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+          
+          doc.setFont('helvetica');
+          
+          const primaryColor = [30, 58, 95];
+          const accentColor = [0, 180, 216];
+          const textColor = [51, 65, 85];
+          
+          doc.setFontSize(22);
+          doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+          doc.text(`Semana ${semana.week} - ${semana.titulo}`, 20, 25);
+          
+          doc.setDrawColor(accentColor[0], accentColor[1], accentColor[2]);
+          doc.setLineWidth(0.5);
+          doc.line(20, 30, 190, 30);
+          
+          doc.setFontSize(10);
+          doc.setTextColor(textColor[0], textColor[1], textColor[2]);
+          doc.text(`Universidad Peruana Los Andes`, 20, 40);
+          doc.text(`Curso: Gerencia de Sistemas de Información`, 20, 48);
+          doc.text(`Docente: Dr. Magno Teofilo Baldeon Tovar`, 20, 56);
+          doc.text(`Ciclo: VII - 2026-I`, 20, 64);
+          doc.text(`Fecha: ${new Date().toLocaleDateString()}`, 20, 72);
+          
+          doc.setFontSize(14);
+          doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+          doc.text(`📚 Contenido de la Semana ${semana.week}`, 20, 90);
+          
+          doc.setFontSize(12);
+          doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+          doc.text(`🎯 Objetivo de aprendizaje`, 20, 105);
+          
+          doc.setFontSize(10);
+          doc.setTextColor(textColor[0], textColor[1], textColor[2]);
+          const objectiveLines = doc.splitTextToSize(semana.objetivo, 160);
+          doc.text(objectiveLines, 20, 115);
+          
+          let yPosition = 125 + (objectiveLines.length * 5);
+          
+          doc.setFontSize(12);
+          doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+          doc.text(`📖 Temas desarrollados`, 20, yPosition);
+          yPosition += 10;
+          
+          doc.setFontSize(10);
+          doc.setTextColor(textColor[0], textColor[1], textColor[2]);
+          
+          for (const tema of semana.temas) {
+            const temaText = tema.replace(/<[^>]*>/g, '');
+            const topicLines = doc.splitTextToSize(`• ${temaText}`, 165);
+            doc.text(topicLines, 20, yPosition);
+            yPosition += (topicLines.length * 5) + 3;
+            
+            if (yPosition > 260) {
+              doc.addPage();
+              yPosition = 20;
+            }
+          }
+          
+          if (yPosition > 240) {
+            doc.addPage();
+            yPosition = 20;
+          }
+          
+          doc.setFontSize(12);
+          doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+          doc.text(`📝 Actividades sugeridas`, 20, yPosition + 5);
+          yPosition += 15;
+          
+          doc.setFontSize(10);
+          doc.setTextColor(textColor[0], textColor[1], textColor[2]);
+          const activities = [
+            "Revisar el video de la semana disponible en la plataforma",
+            "Completar la lectura complementaria recomendada",
+            "Realizar el cuestionario de autoevaluación",
+            "Participar en el foro de discusión"
+          ];
+          
+          for (const activity of activities) {
+            const activityLines = doc.splitTextToSize(`✓ ${activity}`, 165);
+            doc.text(activityLines, 20, yPosition);
+            yPosition += (activityLines.length * 5) + 2;
+          }
+          
+          doc.setDrawColor(200, 200, 200);
+          doc.setLineWidth(0.3);
+          doc.line(20, 275, 190, 275);
+          doc.setFontSize(8);
+          doc.setTextColor(128, 128, 128);
+          doc.text("Documento generado desde la plataforma GSI UPLA", 105, 285, { align: "center" });
+          doc.text("© 2026 Universidad Peruana Los Andes - Ingeniería de Sistemas", 105, 292, { align: "center" });
+          
+          doc.save(`Semana_${semana.week}_${semana.titulo.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`);
+          
+        } catch (error) {
+          console.error('Error al generar PDF:', error);
+          alert('Error al generar el PDF. Por favor, intenta de nuevo.');
+        }
+      });
+
+    });
+  </script>
+
+</body>
+</html>

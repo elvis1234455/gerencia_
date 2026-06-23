@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GSI UPLA | Gerencia de Sistemas de Información</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+  <!-- ==================== MODALES ==================== -->
+  <div id="videoModal" class="modal">
+    <div class="modal-content modal-video">
+      <span class="modal-close">&times;</span>
+      <div id="videoModalBody">
+        <iframe id="videoIframe" width="100%" height="400" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="readingModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close-reading">&times;</span>
+      <div id="readingModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOGGLE MODO OSCURO ==================== -->
+  <div class="theme-toggle-wrapper">
+    <button id="themeToggle" class="theme-toggle">
+      <i class="fa-regular fa-sun"></i>
+      <i class="fa-regular fa-moon"></i>
+    </button>
+  </div>
+
+  <!-- ==================== PARTICULAS FLOTANTES ==================== -->
+  <div class="particles" id="particles"></div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header id="inicio">
+    <div class="header-overlay"></div>
+    <div class="header-bg-pattern"></div>
+    <div class="container header-container">
+      <div class="badge-glow">
+        <i class="fa-solid fa-university"></i> Universidad Peruana Los Andes · Ingeniería de Sistemas
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line">Gerencia de Sistemas</span>
+        <span class="title-line accent">de Información</span>
+      </h1>
+      <div class="hero-meta">
+        <span><i class="fa-solid fa-code"></i> Código: 332159</span>
+        <span><i class="fa-regular fa-calendar"></i> Ciclo VII · 2026-I</span>
+        <span><i class="fa-solid fa-chalkboard-user"></i> Dr. Magno Teofilo Baldeon Tovar</span>
+        <span><i class="fa-regular fa-star"></i> 3 Créditos · 4h/semana</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#unidades" class="btn-primary"><i class="fa-solid fa-arrow-down"></i> Explorar contenido</a>
+        <a href="#calendario" class="btn-outline-light"><i class="fa-regular fa-calendar"></i> Calendario</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Desplazar</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </header>
+
+  <!-- ==================== NAVBAR CON UNIDADES ==================== -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#inicio" class="nav-logo">
+        <i class="fa-solid fa-database"></i> GSI <span>UPLA</span>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#inicio" class="nav-link"><i class="fa-solid fa-house"></i> Inicio</a></li>
+        <li><a href="#info" class="nav-link"><i class="fa-solid fa-circle-info"></i> Curso</a></li>
+        
+        <!-- UNIDADES CON DROPDOWN -->
+        <li class="dropdown">
+          <a href="#unidades" class="nav-link dropdown-toggle"><i class="fa-solid fa-book-open"></i> Unidades <i class="fa-solid fa-chevron-down"></i></a>
+          <ul class="dropdown-menu" id="dropdownMenu">
+            <!-- Unidad I -->
+            <li class="dropdown-submenu">
+              <a href="#unidad1" class="dropdown-item">Unidad I: Administración en la Nube</a>
+              <ul class="submenu">
+                <li><a href="#" class="week-link" data-week="1">Semana 1: La Información en la Empresa</a></li>
+                <li><a href="#" class="week-link" data-week="2">Semana 2: Computación en la Nube</a></li>
+                <li><a href="#" class="week-link" data-week="3">Semana 3: Administración en la Nube</a></li>
+                <li><a href="#" class="week-link" data-week="4">Semana 4: Infraestructura de TI</a></li>
+              </ul>
+            </li>
+            <!-- Unidad II -->
+            <li class="dropdown-submenu">
+              <a href="#unidad2" class="dropdown-item">Unidad II: Aplicaciones Empresariales</a>
+              <ul class="submenu">
+                <li><a href="#" class="week-link" data-week="5">Semana 5: SI en los Negocios</a></li>
+                <li><a href="#" class="week-link" data-week="6">Semana 6: Estructura Informática Integral (EPS)</a></li>
+                <li><a href="#" class="week-link" data-week="7">Semana 7: Aplicaciones Empresariales y EAS</a></li>
+                <li><a href="#" class="week-link" data-week="8">Semana 8: Gestión de Aplicaciones y Nube Híbrida</a></li>
+              </ul>
+            </li>
+            <!-- Unidad III -->
+            <li class="dropdown-submenu">
+              <a href="#unidad3" class="dropdown-item">Unidad III: Infraestructura de TI</a>
+              <ul class="submenu">
+                <li><a href="#" class="week-link" data-week="9">Semana 9: Gobierno de TI y Alineamiento Estratégico</a></li>
+                <li><a href="#" class="week-link" data-week="10">Semana 10: Gestión de Servicios TI</a></li>
+                <li><a href="#" class="week-link" data-week="11">Semana 11: Diseño y Transición del Servicio</a></li>
+                <li><a href="#" class="week-link" data-week="12">Semana 12: Gestión de Eventos, Incidencias y Centro de Servicio</a></li>
+              </ul>
+            </li>
+            <!-- Unidad IV -->
+            <li class="dropdown-submenu">
+              <a href="#unidad4" class="dropdown-item">Unidad IV: Desarrollo de SI en la Empresa</a>
+              <ul class="submenu">
+                <li><a href="#" class="week-link" data-week="13">Semana 13: Ciclo de Vida y Metodologías de Desarrollo</a></li>
+                <li><a href="#" class="week-link" data-week="14">Semana 14: Implementación de SI</a></li>
+                <li><a href="#" class="week-link" data-week="15">Semana 15: Proyecto Práctico: SI en la Empresa</a></li>
+                <li><a href="#" class="week-link" data-week="16">Semana 16: Evaluación Final</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        
+        <li><a href="#calendario" class="nav-link"><i class="fa-regular fa-calendar"></i> Calendario</a></li>
+        <li><a href="#progreso" class="nav-link"><i class="fa-solid fa-chart-line"></i> Progreso</a></li>
+      </ul>
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== SECCIÓN INFORMACIÓN ==================== -->
+    <section id="info" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fa-solid fa-graduation-cap"></i> Presentación</span>
+          <h2>Estructura del Curso</h2>
+          <p>Formando líderes en la gestión estratégica de tecnología e información</p>
+        </div>
+        <div class="info-grid reveal">
+          <div class="info-card">
+            <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <h3>Propósito del Curso</h3>
+            <p>El curso busca desarrollar competencias para <strong>gobernar y gestionar eficazmente las Tecnologías de la Información (TI)</strong> dentro de las organizaciones, alineando la tecnología con los objetivos estratégicos del negocio.</p>
+          </div>
+          <div class="info-card">
+            <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+            <h3>Competencia General</h3>
+            <p>Al finalizar el curso, el estudiante será capaz de <strong>diseñar, implementar y auditar sistemas de información</strong> utilizando TIC, promoviendo la sostenibilidad y la innovación tecnológica.</p>
+          </div>
+          <div class="info-card">
+            <div class="card-icon"><i class="fa-solid fa-crown"></i></div>
+            <h3>Capacidades Clave</h3>
+            <ul>
+              <li><strong>Administración en la nube:</strong> Gestionar recursos en AWS, Azure y GCP.</li>
+              <li><strong>Infraestructura TI:</strong> Diseñar arquitecturas de hardware y redes.</li>
+              <li><strong>Aplicaciones empresariales:</strong> Implementar sistemas ERP, CRM y SCM.</li>
+              <li><strong>Gobernanza de datos:</strong> Aplicar principios de seguridad e inteligencia de negocios.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <div class="card-icon"><i class="fa-solid fa-chart-simple"></i></div>
+            <h3>Sistema de Evaluación</h3>
+            <p>Evaluación <strong>continua, formativa e integral</strong>. Promedio mínimo: <strong>10.5</strong>.<br>
+            • Parcial (20%) • Final (20%) • Trabajo Grupal (30%) • Prácticas (30%)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UNIDADES - VISTA RESUMEN ==================== -->
+    <section id="unidades" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fa-regular fa-calendar-alt"></i> Plan de estudios</span>
+          <h2>Unidades Académicas</h2>
+          <p>Cuatro unidades que cubren los fundamentos y aplicaciones de la Gerencia de Sistemas de Información</p>
+        </div>
+
+        <!-- Vista resumen de unidades -->
+        <div class="unidades-resumen reveal" id="unidadesResumen">
+          <!-- Generado con JavaScript -->
+        </div>
+
+        <!-- Indicador para usar el menú -->
+        <div class="menu-indicator" style="text-align: center; margin-top: 3rem; padding: 1.5rem; background: linear-gradient(135deg, var(--gray-100), #e2e8f0); border-radius: 1rem;">
+          <i class="fa-solid fa-arrow-up" style="font-size: 2rem; color: var(--accent-blue);"></i>
+          <p style="margin-top: 0.5rem; color: var(--gray-600); font-weight: 500;">
+            <strong>Accede al contenido completo</strong> desde el menú <strong>"Unidades"</strong> en la barra de navegación.<br>
+            Cada semana se abrirá en una página independiente con toda la información detallada.
+          </p>
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
+            <span style="background: var(--primary); color: white; padding: 0.3rem 1rem; border-radius: 40px; font-size: 0.8rem;">
+              <i class="fa-solid fa-chevron-down"></i> Unidad I
+            </span>
+            <span style="background: var(--primary); color: white; padding: 0.3rem 1rem; border-radius: 40px; font-size: 0.8rem;">
+              <i class="fa-solid fa-chevron-down"></i> Unidad II
+            </span>
+            <span style="background: var(--primary); color: white; padding: 0.3rem 1rem; border-radius: 40px; font-size: 0.8rem;">
+              <i class="fa-solid fa-chevron-down"></i> Unidad III
+            </span>
+            <span style="background: var(--primary); color: white; padding: 0.3rem 1rem; border-radius: 40px; font-size: 0.8rem;">
+              <i class="fa-solid fa-chevron-down"></i> Unidad IV
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== CALENDARIO INTERACTIVO ==================== -->
+    <section id="calendario" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fa-regular fa-calendar"></i> Fechas importantes</span>
+          <h2>Calendario Académico</h2>
+          <p>Mantente al día con las entregas y evaluaciones del curso</p>
+        </div>
+        <div class="calendar-container reveal">
+          <div class="calendar-header">
+            <button id="prevMonth" class="calendar-nav"><i class="fa-solid fa-chevron-left"></i></button>
+            <h3 id="monthYear"></h3>
+            <button id="nextMonth" class="calendar-nav"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <div class="calendar-weekdays">
+            <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+          </div>
+          <div class="calendar-days" id="calendarDays"></div>
+          <div class="calendar-events-list">
+            <h4><i class="fa-regular fa-list"></i> Próximos eventos</h4>
+            <div id="upcomingEvents"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EQUIPO DOCENTE ==================== -->
+    <section id="docente" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fa-solid fa-chalkboard-user"></i> Conferencista</span>
+          <h2>Equipo Docente</h2>
+        </div>
+        <div class="teacher-card reveal">
+          <div class="teacher-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+          <div class="teacher-info">
+            <h3>Dr. Magno Teofilo Baldeon Tovar</h3>
+            <p>Doctor en Ingeniería de Sistemas · Magíster en Gestión de TI · Especialista en Gobierno de Datos y Cloud Strategy</p>
+            <p><strong>Experiencia:</strong> +15 años en transformación digital. Consultor senior IBM y Accenture. Director del Laboratorio de Innovación Tecnológica UPLA.</p>
+            <div class="teacher-contact">
+              <a href="#"><i class="fa-regular fa-envelope"></i> magno.baldeon@upla.edu.pe</a>
+              <a href="#"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROGRESO DINÁMICO ==================== -->
+    <section id="progreso" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fa-solid fa-chart-line"></i> Seguimiento</span>
+          <h2>Mi Progreso</h2>
+          <p>Marca las semanas completadas para ver tu avance general</p>
+        </div>
+        <div class="progress-container reveal">
+          <div class="overall-progress">
+            <div class="progress-label"><span>Avance total del curso</span><span id="overallPercent">0%</span></div>
+            <div class="progress-bar-bg"><div class="progress-fill" id="overallFill" style="width: 0%;"></div></div>
+          </div>
+          <div class="weeks-progress-list" id="weeksProgressList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <i class="fa-solid fa-database"></i>
+          <div><strong>Gerencia de Sistemas de Información</strong><span>Código 332159 · Ciclo VII · 2026-I</span></div>
+        </div>
+        <div class="footer-links">
+          <div><h5>Enlaces</h5><a href="#inicio">Inicio</a><a href="#unidades">Unidades</a><a href="#calendario">Calendario</a><a href="#progreso">Progreso</a></div>
+          <div><h5>Bibliografía</h5><a href="#">Laudon & Laudon (2020)</a><a href="#">Thomas Erl (2013)</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span><i class="fa-regular fa-copyright"></i> 2026 Universidad Peruana Los Andes - Ingeniería de Sistemas</span>
+        <div class="social"><i class="fa-brands fa-instagram"></i><i class="fa-brands fa-x-twitter"></i><i class="fa-brands fa-linkedin"></i></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
